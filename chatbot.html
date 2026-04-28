@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Chatbot Informatika</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+}
+
+/* ===== SPLASH ===== */
+#splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #4f46e5, #6a5acd);
+    z-index: 9999;
+}
+
+/* CENTER ABSOLUT */
+.splash-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.logo-robot {
+    width: 100px;
+    display: block;
+    margin: 0 auto;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+/* ===== LOGIN ===== */
+#loginPage {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #eef2ff;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    width: 250px;
+}
+
+.logo-login {
+    width: 90px;
+    margin-bottom: 10px;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #6a5acd;
+    color: white;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== KODE ASLI KAMU ===== */
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    position: fixed;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+.sidebar h2 { font-size: 18px; }
+
+.menu {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #555;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.menu a:hover { background: #eef2ff; }
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    margin-left: 270px;
+}
+
+.header {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.robot-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 20px;
+}
+
+.circle {
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, #dbeafe, #bfdbfe);
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 40px rgba(59,130,246,0.3);
+}
+
+.robot {
+    width: 180px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.header h2 { margin: 0; }
+.header p { color: gray; }
+
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 15px;
+    border-radius: 15px;
+    line-height: 1.6;
+}
+
+.bot {
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    align-self: flex-start;
+}
+
+.user {
+    background: linear-gradient(135deg, #6a5acd, #7f7fff);
+    color: white;
+    align-self: flex-end;
+}
+
+.label { font-size: 12px; color: gray; }
+
+.quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.quick button {
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.quick button:hover {
+    background: #6a5acd;
+    color: white;
+}
+
+.input-box {
+    display: flex;
+    margin-top: 20px;
+}
+
+.input-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: white;
+}
+
+.input-box button {
+    margin-left: 10px;
+    padding: 12px 18px;
+    border-radius: 20px;
+    border: none;
+    background: #6a5acd;
+    color: white;
+}
+
+/* ===== TAMBAHAN AGAR CHAT AWAL CENTER ===== */
+.chat-box > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.chat-box > div:first-child .message {
+    align-self: center;
+    text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+    <div class="splash-content">
+        <img src="robot.png" class="logo-robot">
+        <h2>Informatika Universitas Prabumulih</h2>
+        <div class="loader"></div>
+    </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div class="login-box">
+        <img src="robot.png" class="logo-login">
+        <h2>Masukkan Nama</h2>
+        <input type="text" id="username" placeholder="Nama kamu...">
+        <button onclick="login()">Masuk</button>
+    </div>
+</div>
+
+<!-- ===== KODE ASLI KAMU ===== -->
+<div class="container">
+
+    <div class="header">
+        <div class="robot-wrapper">
+            <div class="circle"></div>
+            <img class="robot" src="robot.png">
+        </div>
+
+        <h2>Hai👋</h2>
+        <p>Saya ChatBot, AI Assistant kamu.<br>
+        Ada yang bisa saya bantu hari ini?</p>
+    </div>
+
+    <div class="chat-box" id="chat">
+
+        <div>
+            <div class="label">Chatbot</div>
+            <div class="message bot">
+                Halo! Saya chatbot Informatika 😊<br>
+                Silakan pilih menu atau tanyakan langsung.
+            </div>
+
+        </div>
+
+        <div class="quick">
+            <button onclick="pilih('dosen')">👨‍🏫 Dosen</button>
+            <button onclick="pilih('ukt')">💰 UKT</button>
+            <button onclick="pilih('pendaftaran')">📝 Pendaftaran</button>
+            <button onclick="pilih('akreditasi')">🏆 Akreditasi</button>
+            <button onclick="pilih('himaif')">👥 HIMAIF</button>
+            <button onclick="pilih('visi')">🎯 Visi</button>
+            <button onclick="pilih('misi')">🎯 Misi</button>
+            <button onclick="pilih('profil')">📄 Profil Informatika</button>
+        </div>
+    </div>
+
+         <div class="input-box">
+        <input type="text" id="input" placeholder="Tulis pertanyaan...">
+        <button onclick="kirim()">Kirim</button>
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<script>
+
+// SPLASH → LOGIN (TIDAK MENGGANGGU SCRIPT KAMU)
+setTimeout(() => {
+    document.getElementById("splash").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+}, 2000);
+
+// LOGIN
+function login(){
+    let username = document.getElementById("username").value;
+
+    if(username === ""){
+        alert("Masukkan nama dulu!");
+        return;
+    }
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.querySelector(".header h2").innerText = "Hai " + username + " 👋";
+}
+
+    // 🔥 NORMALISASI BIAR CERDAS
+function bersih(text){
+    return text.toLowerCase().replace(/[^\w\s]/gi, "").trim();
+}
+
+function tambah(text, type){
+    let chat = document.getElementById("chat");
+    let label = type === "user" ? "Anda" : "Chatbot";
+
+    chat.innerHTML += `
+    <div>
+        <div class="label">${label}</div>
+        <div class="message ${type}">
+            ${text}
+        </div>
+    </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
+    
+}
+
+function jawab(p){
+    p = bersih(p);
+
+    // 🔥 TAMBAHAN: ngerti pertanyaan manusia (keunggulan)
+    if(p.includes("informatika")){
+        if(p.includes("unggul") || p.includes("kelebihan") || p.includes("bagus")){
+            return jawab("keunggulan");
+        }
+    }
+
+    // 🔥 TAMBAHAN: intent keunggulan
+    if(p.includes("keunggulan") || p.includes("kelebihan") || p.includes("kenapa informatika")){
+        return `
+<b>✨ Keunggulan Kuliah Jurusan Informatika</b><br><br>
+
+Kuliah di jurusan Informatika menawarkan keunggulan utama berupa prospek kerja luas dengan gaji tinggi, keahlian teknis yang sangat dibutuhkan di era digital (programming, AI, data science), dan fleksibilitas karier. Mahasiswa dilatih berpikir logis untuk menciptakan inovasi teknologi, membangun software, serta membuka peluang wirausaha di bidang kreatif dan teknologi.<br><br>
+
+<b>💡 Poin Keunggulan:</b><br><br>
+
+* Menguasai Keahlian Future-Proof: Mahasiswa mempelajari teknologi terkini seperti artificial intelligence (AI), big data, cloud computing, dan keamanan siber.<br><br>
+
+* Kemampuan Membuat Sistem dan Software: Mampu membangun website, aplikasi mobile, dan sistem kompleks.<br><br>
+
+* Fleksibilitas Kerja (Remote/Freelance): Bisa kerja dari mana saja dengan peluang penghasilan tinggi.<br><br>
+
+* Peluang Berwirausaha Digital: Bisa membuat startup atau bisnis teknologi sendiri.
+        `;
+    }
+
+    // 🔥 TAMBAHAN: ngerti pertanyaan kerja setelah lulus
+if(p.includes("kerja") || p.includes("pekerjaan") || p.includes("karier") || p.includes("lulusan")){
+    if(p.includes("informatika") || p.includes("prodi")){
+        return `
+<b>🎓 Peluang Karier Lulusan Informatika</b><br><br>
+
+Lulusan Informatika (S1) memiliki peluang karier yang sangat luas sebagai ahli teknologi, seperti Software Engineer, Data Scientist, Cyber Security Specialist, DevOps, atau Game Developer. Mereka dapat bekerja di berbagai sektor, termasuk perusahaan teknologi (startup), BUMN, perbankan, instansi pemerintah, dan sebagai konsultan IT.<br><br>
+
+<b>💼 Profesi/Posisi yang Bisa Diambil:</b><br><br>
+
+* Software Engineer/Developer: Membangun aplikasi berbasis web, mobile, atau desktop (Front-end/Back-end).<br><br>
+* Data Scientist/Analyst: Mengolah dan menganalisis data besar untuk kebutuhan bisnis.<br><br>
+* Cyber Security Specialist: Melindungi sistem dan data perusahaan dari serangan siber.<br><br>
+* DevOps/System Administrator: Mengelola infrastruktur IT, server, dan cloud computing.<br><br>
+* AI/Machine Learning Engineer: Mengembangkan teknologi berbasis kecerdasan buatan.<br><br>
+* IT Consultant/Project Manager: Merencanakan dan mengawasi implementasi proyek teknologi.<br><br>
+* Game Developer: Merancang dan memprogram permainan digital.<br><br>
+
+<b>🏢 Tempat Kerja (Industri):</b><br><br>
+
+* Perusahaan Teknologi & Startup: Seperti Gojek, Tokopedia, Bukalapak, Traveloka.<br><br>
+* Perusahaan BUMN & Perbankan: PT Telkom, Bank BRI, Bank BNI, Pertamina, Sucofindo.<br><br>
+* Instansi Pemerintah: Kementerian Kominfo, Badan Siber dan Sandi Negara (BSSN), dinas IT pemerintah daerah.<br><br>
+* Perusahaan Multinasional & Konsultan: IBM, Microsoft, Google, Accenture.<br><br>
+* Industri Kesehatan, Ritel, & Pendidikan: Rumah sakit, perusahaan ritel, atau universitas.<br><br>
+* Wirausaha/Freelance: Membangun perusahaan rintisan sendiri (technopreneur) atau bekerja lepas.<br><br>
+
+<b>💰 Kisaran Gaji:</b><br><br>
+
+Lulusan Informatika saat ini sangat dibutuhkan karena hampir semua sektor bisnis mengalami transformasi digital, dengan kisaran gaji entry-level yang menjanjikan, seringkali mencapai Rp7 juta - Rp15 juta di industri startup atau perbankan.
+        `;
+    }
+}
+
+    // 🔥 LOGIKA ASLI (TIDAK DIUBAH)
+    if(p.includes("informatika")){
+
+        if(p.includes("organisasi") || p.includes("himpunan")){
+            return jawab("himaif");
+        }
+
+        if(p.includes("biaya") || p.includes("ukt")){
+            return jawab("ukt");
+        }
+
+        if(p.includes("daftar") || p.includes("pendaftaran")){
+            return jawab("pendaftaran");
+        }
+
+        if(p.includes("dosen")){
+            return jawab("dosen");
+        }
+
+        if(p.includes("visi")){
+            return jawab("visi");
+        }
+
+        if(p.includes("misi")){
+            return jawab("misi");
+        }
+
+        return jawab("profil");
+    }
+
+    if(p.includes("dosen")){
+        return `
+<b>👨‍🏫 Dosen Informatika:</b><br><br>
+* IWAN SETIAWAN, S.KOM., M.KOM <br>
+* KHANA WIJAYA, S.KOM., M.KOM <br>
+* HERMIZAHADIWIDASTRA, S.KOM., M.KOM <br>
+* NUR AINI HUTAGALUNG, S.KOM., M.KOM <br>
+* RIZA KARTINA, S.KOM., M.KOM
+        `;
+    }
+
+    if(p.includes("ukt") || p.includes("biaya")){
+        return `
+<b>💰 Informasi UKT Informatika</b><br><br>
+Rp 2.300.000 – Rp 2.500.000 per semester
+        `;
+    }
+
+    if(p.includes("pendaftaran") || p.includes("daftar") || p.includes("pmb") || p.includes("pembukaan")){
+        return `
+<b>📝 Informasi Pendaftaran</b><br><br>
+
+GELOMBANG 1 <br>
+maret - mei 2026<br><br>
+
+GELOMBANG 2<br>
+mei - juni 2026<br><br>
+
+GELOMBANG 3<br>
+juni - juli 2026<br><br>
+
+GELOMBANG 4<br>
+juli - agustus 2026<br><br>
+
+<a href="https://pmb.unpra.ac.id" target="_blank">
+https://pmb.unpra.ac.id
+</a>
+        `;
+    }
+
+    if(p.includes("akreditasi")){
+        return "🏆 Akreditasi Informatika: Baik";
+    }
+
+    if(p.includes("himaif") || p.includes("himpunan") || p.includes("organisasi")){
+        return `
+👥Himpunan Mahasiswa Informatika Universitas Prabumulih
+
+Himpunan Mahasiswa Informatika (biasanya disingkat HIMAIF) adalah organisasi kemahasiswaan di tingkat program studi Informatika yang berada di lingkungan Universitas Prabumulih. Organisasi ini menjadi wadah bagi mahasiswa untuk berkembang, baik secara akademik maupun non-akademik.<br><br>
+
+
+HIMAIF merupakan organisasi internal kampus yang beranggotakan mahasiswa program studi Informatika. Tujuannya adalah:<br>
+* Menyalurkan aspirasi mahasiswa<br>
+* Mengembangkan kemampuan soft skill dan hard skill<br>
+* Menjadi jembatan antara mahasiswa dan pihak kampus<br><br>
+
+
+Secara umum, Himpunan Mahasiswa Informatika memiliki beberapa peran penting:
+
+* Wadah pengembangan diri (kepemimpinan, komunikasi, kerja tim)<br>
+* Penggerak kegiatan akademik seperti seminar IT, workshop coding, dll<br>
+* Media informasi antar mahasiswa dan dosen<br>
+* Membangun solidaritas antar mahasiswa informatika<br><br>
+
+
+✨ Manfaat Bergabung di HIMAIF
+
+
+* Pengalaman organisasi (penting untuk dunia kerja)<br>
+* Relasi/pertemanan luas<br>
+* Skill tambahan di bidang IT dan non-ITM<br>
+* Sertifikat kegiatan dan pengalaman event<br>
+        `;
+    }
+
+   // 🔥 jika user minta visi misi sekaligus
+if(p.includes("visi misi") || p.includes("visi dan misi")){
+    return `
+<b>Visi</b><br>
+Menjadi Program Studi yang Berkompetensi di bidang informatika pada tingkat nasional tahun 2034
+<br><br>
+<b>Misi</b><br>
+1. Melaksanakan dan mengembangkan Pendidikan Tinggi yang berkualitas dan profesional;<br>
+2. Membangun suasana akademik yang kondusif;<br>
+3. Menumbuhkan jiwa entrepreneur;<br>
+4. Meningkatkan pemahaman teknologi informasi;<br>
+5. Melaksanakan penelitian;<br>
+6. Melaksanakan pengabdian kepada masyarakat.
+    `;
+}
+
+// 🔥 VISI saja
+if(p.includes("visi")){
+    return `
+<b>Visi</b><br>
+Menjadi Program Studi yang Berkompetensi di bidang informatika pada tingkat nasional tahun 2034
+    `;
+}
+
+// 🔥 MISI saja
+if(p.includes("misi")){
+    return `
+<b>Misi</b><br>
+1. Melaksanakan dan mengembangkan Pendidikan Tinggi yang berkualitas dan profesional;<br>
+2. Membangun suasana akademik yang kondusif;<br>
+3. Menumbuhkan jiwa entrepreneur;<br>
+4. Meningkatkan pemahaman teknologi informasi;<br>
+5. Melaksanakan penelitian;<br>
+6. Melaksanakan pengabdian kepada masyarakat.
+    `;
+}
+
+ p = p.toLowerCase().trim();
+
+
+// 🔥 PRIORITAS 1: PROFIL (lebih spesifik dulu)
+if(
+    p.includes("profil") || 
+    p.includes("sejarah") ||
+    p === "profil" ||
+    p === "sejarah"
+){
+    return `
+<b>📄 Profil Informatika</b><br><br>
+Profil Unit Pengelola Program Studi
+STMIK Prabumulih adalah PTS yang didirikan pada tahun 2000 dengan SK. 
+Mendiknas RI Nomor: 183/D/O/2000 Tanggal 1 September 2000. Bersamaan 
+dengan penetapan izin operasional tersebut, juga ditetapkan izin operasional prodi
+yaitu Sistem Informasi (Strata 1) serta Komputerisasi Akuntansi (Diploma 3). Pada 
+Bulan April Tahun 2022 telah dilakukan penggabungan tiga sekolah tinggi yang 
+salah satunya termasuk STMIK Prabumulih yang selanjutnya disebut sebagai 
+Universitas Prabumulih (UNPRA) berdasarkan SK Kemendikbudristek Nomor: 
+254/E/O/2022 tanggal 7 April 2022.
+Universitas Prabumulih memiliki tiga Fakultas diantaranya Fakultas Ilmu 
+Komputer (Fasilkom) yang menyelenggarakan Prodi Sistem Informasi (Strata 1), 
+Prodi Informatika (Strata 1), dan Prodi Komputerisasi Akuntansi (Diploma 3). Dari 
+hasil penggabungan selanjutnya Prodi Informatika ditetapkan dengan SK Direktur 
+Eksekutif BAN-PT No. 945/SK/BAN-PT/Ak.P/S/III/2023 Tanggal 14 Maret 2023.
+    `;
+}
+
+   
+    if(p.includes("halo") || p.includes("hai")){
+        return "Halo juga 👋 ada yang bisa saya bantu?";
+    }
+
+    return `
+Maaf, saya belum memahami 😅<br><br>
+Silakan coba:<br>
+* dosen<br>
+* ukt<br>
+* pendaftaran
+    `;
+}
+
+function pilih(menu){
+    tambah(menu, "user");
+    setTimeout(()=>{ tambah(jawab(menu), "bot"); },500);
+}
+
+function kirim(){
+    let input = document.getElementById("input");
+    let text = input.value;
+
+    if(text === "") return;
+
+    tambah(text, "user");
+    setTimeout(()=>{ tambah(jawab(text), "bot"); },500);
+
+    input.value="";
+}
+</script>
+
+</body>
+</html>
